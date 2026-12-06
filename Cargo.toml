@@ -144,7 +144,7 @@ tabled = "0.17"
 
 # Testing
 tempfile = "3.10"
-rand = "0.9"
+rand = "0.10"
 tokio-test = "0.4"
 assert_cmd = "2.0"
 predicates = "3.0"
