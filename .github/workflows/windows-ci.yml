@@ -1,0 +1,51 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check-and-test:
+    name: Format, Clippy, Test & Boundary Check
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Check workspace targets
+        run: cargo check --workspace --all-targets
+
+      - name: Run strict Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run unit & loopback tests
+        run: cargo test --workspace
+
+      - name: Verify UI crate boundary isolation
+        shell: pwsh
+        run: |
+          $tree = cargo tree -p rustguard-ui --edges normal
+          $forbidden = @('rustguard-wfp', 'windivert', 'rustguard-proxy', 'rusqlite')
+          foreach ($crate in $forbidden) {
+            if ($tree -match "\b$crate\b") {
+              Write-Error "Boundary violation: rustguard-ui must not depend on $crate"
+              exit 1
+            }
+          }

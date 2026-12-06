@@ -1,0 +1,31 @@
+[package]
+name = "rustguard-firewall"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+description = "WFP rule compiler, app discovery, GeoIP/ASN, Ask-mode queue, and telemetry shields"
+repository.workspace = true
+publish = false
+
+[dependencies]
+rustguard-core = { workspace = true }
+rustguard-ipc = { workspace = true }
+rustguard-storage = { workspace = true }
+rustguard-wfp = { workspace = true }
+windows = { workspace = true }
+maxminddb = { workspace = true }
+memmap2 = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+arc-swap = { workspace = true }
+serde = { workspace = true }
+chrono = { workspace = true }
+blake3 = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio-test = { workspace = true }

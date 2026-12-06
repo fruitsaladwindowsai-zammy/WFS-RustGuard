@@ -1,0 +1,24 @@
+! Title: WFS-RustGuard Offline Baseline Rules
+! Ensures instant protection on first boot before daily online sync completes
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||googletagmanager.com^
+||adservice.google.com^
+||connect.facebook.net^
+||an.facebook.com^
+||ads.tiktok.com^
+||analytics.tiktok.com^
+||criteo.com^
+||outbrain.com^
+||taboola.com^
+||scorecardresearch.com^
+||telemetry.microsoft.com^
+||vortex.data.microsoft.com^
+||settings-win.data.microsoft.com^
+||*^*$removeparam=fbclid
+||*^*$removeparam=gclid
+||*^*$removeparam=utm_source
+||*^*$removeparam=utm_medium
+||*^*$removeparam=utm_campaign

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>WFS-RustGuard</id>
+    <version>0.1.0</version>
+    <authors>HAZK</authors>
+    <owners>HAZK</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT OR Apache-2.0</license>
+    <projectUrl>https://github.com/fruitsaladwindowsai-zammy/WFS-RustGuard</projectUrl>
+    <repository type="git" url="https://github.com/fruitsaladwindowsai-zammy/WFS-RustGuard" />
+    <description>Pure Rust native Windows system-wide ad blocker, HTTPS MITM filter, encrypted DNS (DoH/DoT/DoQ), Stealth privacy suite, and WFP Application Firewall with zero Electron/WebView bloat.</description>
+    <releaseNotes>Initial 0.1.0 release featuring split-brain LocalSystem service, native Iced + wgpu Mica GPU UI, WFP/WinDivert redirector, adblock-rust + lol_html engine, and daily open-source list auto-sync.</releaseNotes>
+    <copyright>Copyright © 2026 HAZK</copyright>
+    <tags>adblock privacy dns doh doq firewall wfp windivert rust windows11</tags>
+  </metadata>
+  <files>
+    <!-- Run .\build.ps1 first to populate dist\ -->
+    <file src="..\dist\rustguard-service.exe" target="content\rustguard-service.exe" />
+    <file src="..\dist\rustguard-ui.exe" target="content\rustguard-ui.exe" />
+    <file src="..\dist\rustguardctl.exe" target="content\rustguardctl.exe" />
+    <file src="..\dist\assets\**\*" target="content\assets" />
+    <file src="..\LICENSE-MIT" target="LICENSE-MIT" />
+    <file src="..\LICENSE-APACHE" target="LICENSE-APACHE" />
+  </files>
+</package>

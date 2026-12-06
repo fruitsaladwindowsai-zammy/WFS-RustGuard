@@ -1,0 +1,99 @@
+name: Build & Publish Windows Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.toml', '**/Cargo.lock') }}
+
+      - name: Build binaries, Portable ZIP & Setup EXE
+        shell: pwsh
+        run: |
+          .\build.ps1 -Clippy -TargetDir target
+
+      - name: Run automated tests & installer smoke test
+        shell: pwsh
+        run: |
+          .\tests\RunTests.ps1 -TargetDir target
+
+      - name: Setup NuGet CLI
+        uses: NuGet/setup-nuget@v3
+
+      - name: Pack NuGet package for GitHub Packages
+        shell: pwsh
+        run: |
+          $pkgVersion = ""
+          if ($env:GITHUB_REF -match '^refs/tags/v(.+)$') {
+            $pkgVersion = $Matches[1]
+          } else {
+            $cargoToml = Get-Content Cargo.toml -Raw
+            if ($cargoToml -match '(?m)^version\s*=\s*"([^"]+)"') {
+              $pkgVersion = $Matches[1]
+            } else {
+              $pkgVersion = "0.1.0"
+            }
+          }
+          nuget pack manifests\WFS-RustGuard.nuspec -OutputDirectory release -Version $pkgVersion -NoPackageAnalysis
+
+      - name: Publish NuGet package to GitHub Packages
+        shell: pwsh
+        run: |
+          dotnet nuget add source `
+            --username "${{ github.actor }}" `
+            --password "${{ secrets.GITHUB_TOKEN }}" `
+            --store-password-in-clear-text `
+            --name github `
+            "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+          dotnet nuget push release\WFS-RustGuard.*.nupkg `
+            --source github `
+            --api-key "${{ secrets.GITHUB_TOKEN }}" `
+            --skip-duplicate
+
+      - name: Generate SHA256 checksums
+        shell: pwsh
+        run: |
+          Get-FileHash release\WFS-RustGuard-Setup.exe, release\WFS-RustGuard-Portable.zip, release\WFS-RustGuard.*.nupkg -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower()) *$(Split-Path -Leaf $_.Path)" } |
+            Set-Content -Path release\SHA256SUMS.txt -Encoding ASCII
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'WFS-RustGuard (Latest)' }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            release/WFS-RustGuard-Setup.exe
+            release/WFS-RustGuard-Portable.zip
+            release/WFS-RustGuard.*.nupkg
+            release/SHA256SUMS.txt

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+
+PackageIdentifier: HAZK.WFS-RustGuard
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: HAZK
+PackageName: WFS-RustGuard
+PackageUrl: https://github.com/fruitsaladwindowsai-zammy/WFS-RustGuard
+License: MIT OR Apache-2.0
+Author: HAZK
+ShortDescription: Pure Rust Windows system-wide ad blocker, HTTPS/TLS filter, encrypted DNS proxy (DoH/DoT/DoQ), and WFP Application Firewall.
+Moniker: wfs-rustguard
+Tags:
+  - adblock
+  - dns
+  - doh
+  - firewall
+  - privacy
+  - rust
+  - windivert
+Installers:
+  - Architecture: x64
+    InstallerType: exe
+    InstallerUrl: https://github.com/fruitsaladwindowsai-zammy/WFS-RustGuard/releases/download/v0.1.0/WFS-RustGuard-Setup.exe
+    InstallerSha256: fea1f6ab99420ac91b059dff58c87e2f4d62590bcefab5f525da1327a2d3561e
+    InstallerSwitches:
+      Silent: --silent
+      SilentWithProgress: --silent
+ManifestType: singleton
+ManifestVersion: 1.6.0

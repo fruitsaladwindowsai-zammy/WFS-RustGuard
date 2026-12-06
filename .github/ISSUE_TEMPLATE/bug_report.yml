@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug, filter bypass, TLS/DNS issue, or UI glitch in WFS-RustGuard
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug or unexpected behavior.
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows Version
+      placeholder: "e.g., Windows 11 24H2 (Build 26100)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Browser / Protection Mode
+      options:
+        - Extensionless Mode (Default)
+        - Extension Coexistence Mode (with uBlock Origin / Extension)
+        - Non-Browser / System-Wide App
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Enable ...
+        2. Visit / launch ...
+        3. Observe ...
+    validations:
+      required: true

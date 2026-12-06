@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="WFS-RustGuard"
+           Manufacturer="WFS-RustGuard Contributors"
+           Version="0.1.0"
+           UpgradeCode="9a21f401-7b12-4d9e-a810-7741e5019999">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of WFS-RustGuard is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WFS-RustGuard">
+        <Component Id="MainBinaries" Guid="9a21f401-7b12-4d9e-a810-7741e5010101">
+          <File Id="ServiceExe" Source="..\target\release\rustguard-service.exe" KeyPath="yes" />
+          <File Id="UiExe" Source="..\target\release\rustguard-ui.exe" />
+          <File Id="CliExe" Source="..\target\release\rustguardctl.exe" />
+          <ServiceInstall Id="RustGuardServiceInstall"
+                          Type="ownProcess"
+                          Name="RustGuardSvc"
+                          DisplayName="WFS-RustGuard Privacy &amp; Firewall Service"
+                          Description="System-wide Rust ad blocker, encrypted DNS, HTTPS MITM filter, and WFP firewall."
+                          Start="auto"
+                          Account="LocalSystem"
+                          ErrorControl="normal" />
+          <ServiceControl Id="RustGuardServiceControl"
+                          Name="RustGuardSvc"
+                          Start="install"
+                          Stop="both"
+                          Remove="uninstall"
+                          Wait="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="WFS-RustGuard">
+        <Component Id="StartMenuShortcut" Guid="9a21f401-7b12-4d9e-a810-7741e5010102">
+          <Shortcut Id="RustGuardUiShortcut"
+                    Name="WFS-RustGuard"
+                    Description="Launch WFS-RustGuard Desktop"
+                    Target="[INSTALLFOLDER]rustguard-ui.exe"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="CleanAppProgramsFolder" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="Software\WFS-RustGuard" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="WFS-RustGuard" Level="1">
+      <ComponentRef Id="MainBinaries" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>

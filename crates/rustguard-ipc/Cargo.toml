@@ -1,0 +1,18 @@
+[package]
+name = "rustguard-ipc"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+rustguard-core = { workspace = true }
+tokio = { workspace = true }
+windows = { workspace = true }
+postcard = { workspace = true }
+serde = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }

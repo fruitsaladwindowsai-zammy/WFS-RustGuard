@@ -1,0 +1,30 @@
+# Normalize line endings across Windows/Linux contributors and CI
+* text=auto eol=lf
+
+# Rust, TOML, Markdown, YAML, JSON
+*.rs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+
+# Windows scripts & WiX installer manifests require CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.wxs text eol=crlf
+*.wxi text eol=crlf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.icns binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.zst binary
+*.mmdb binary

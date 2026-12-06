@@ -1,0 +1,74 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+*.pdb
+*.bak
+*.tmp
+.cargo/
+
+# Keep Cargo.lock tracked for reproducible binary builds (service, ui, cli)
+# Do NOT ignore Cargo.lock in this application workspace
+
+# Windows binaries, drivers & installer outputs
+*.exe
+*.dll
+*.sys
+*.lib
+*.exp
+*.msi
+*.wixobj
+*.wixpdb
+/installer/out/
+/dist/
+/release/
+*.nupkg
+
+# Runtime secrets, certificates & local databases (NEVER commit)
+/certs/
+*.key
+*.pem
+*.cer
+*.crt
+*.pfx
+*.p12
+*.dpapi
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.mmdb
+/cache/
+*.bin.zst
+/logs/
+*.log
+config.local.toml
+.env
+.env.*
+
+# AI assistant instructions, rules, skills & local overrides (hidden from GitHub)
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+AGENTS.md
+.claude/
+**/.claude/
+.agents/
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.github/copilot-instructions.md
+
+# Editor & OS artifacts
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

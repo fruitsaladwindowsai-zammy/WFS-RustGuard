@@ -1,0 +1,24 @@
+[package]
+name = "rustguard-stealth"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+description = "Tracking protection: param stripping, header scrubbing, cookie TTL, CNAME uncloak, anti-fingerprinting"
+repository.workspace = true
+publish = false
+
+[dependencies]
+rustguard-core = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+moka = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+url = { workspace = true }
+percent-encoding = { workspace = true }
+cookie = { workspace = true }
+once_cell = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,32 @@
+[package]
+name = "rustguard-cli"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+description = "Companion CLI (rustguardctl) for headless control, diagnostics, cert management, exports"
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "rustguardctl"
+path = "src/main.rs"
+
+[dependencies]
+rustguard-core = { workspace = true }
+rustguard-ipc = { workspace = true }
+clap = { workspace = true }
+clap_complete = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tabled = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio-test = { workspace = true }
+assert_cmd = { workspace = true }
+predicates = { workspace = true }

@@ -1,0 +1,36 @@
+[package]
+name = "rustguard-filter"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+description = "Adblock engine (adblock-rust), extended CSS, scriptlets, HTML rules, diff updates"
+repository.workspace = true
+publish = false
+
+[dependencies]
+rustguard-core = { workspace = true }
+rustguard-storage = { workspace = true }
+adblock = { workspace = true }
+aho-corasick = { workspace = true }
+tokio = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+parking_lot = { workspace = true }
+arc-swap = { workspace = true }
+lol_html = { workspace = true }
+regex = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+postcard = { workspace = true }
+blake3 = { workspace = true }
+once_cell = { workspace = true }
+percent-encoding = { workspace = true }
+idna = { workspace = true }
+url = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio-test = { workspace = true }

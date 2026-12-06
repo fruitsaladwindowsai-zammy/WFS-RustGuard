@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgSq" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="55%" stop-color="#111a2e"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="0%" y1="10%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Dark Obsidian Squircle -->
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bgSq)" stroke="url(#rimGrad)" stroke-width="6"/>
+
+  <!-- Subtle Aurora Horizon -->
+  <path d="M 24 166 Q 86 112 138 148 T 232 114 L 232 192 Q 232 232 192 232 L 64 232 Q 24 232 24 192 Z" fill="url(#aurora)"/>
+
+  <!-- Armored Hexagonal Shield -->
+  <path d="M 128 46 L 194 74 L 194 128 C 194 170 162 200 128 214 C 94 200 62 170 62 128 L 62 74 Z"
+        fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="11" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Inner Lightning Bolt / Zero-Latency Core -->
+  <path d="M 138 78 L 100 132 L 128 132 L 118 180 L 158 122 L 130 122 Z"
+        fill="#ffffff" filter="url(#glow)"/>
+
+  <!-- Live Protection Pulse Dot -->
+  <circle cx="204" cy="54" r="13" fill="#10b981"/>
+  <circle cx="204" cy="54" r="20" fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="4"/>
+</svg>

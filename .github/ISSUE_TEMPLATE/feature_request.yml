@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an ad-blocking, firewall, DNS, stealth, or UI improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Describe the capability and how it fits WFS-RustGuard.
+    validations:
+      required: true
+  - type: textarea
+    id: inspiration
+    attributes:
+      label: Reference / Alternative Inspiration (Optional)
+      description: e.g., AdGuard, Portmaster, uBlock Origin, Little Snitch, NextDNS, Control D

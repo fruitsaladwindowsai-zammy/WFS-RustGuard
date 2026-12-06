@@ -1,0 +1,33 @@
+[package]
+name = "rustguard-ui"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+description = "Native Windows 11 Iced+wgpu GUI with Mica/Acrylic DWM, spring animations, tray icon"
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "rustguard-ui"
+path = "src/main.rs"
+
+[dependencies]
+rustguard-core = { workspace = true }
+rustguard-ipc = { workspace = true }
+iced = { workspace = true }
+windows = { workspace = true }
+raw-window-handle = { workspace = true }
+tray-icon = { workspace = true }
+muda = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio-test = { workspace = true }
