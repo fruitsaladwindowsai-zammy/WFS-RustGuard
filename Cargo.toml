@@ -87,7 +87,7 @@ windivert = { version = "0.7.0-beta.4", features = ["vendored"] }
 
 # Crypto / TLS (ring-only; avoids aws-lc-sys / CMake / NASM dependency)
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
-rcgen = { version = "0.13", default-features = false, features = ["crypto", "ring", "pem", "x509-parser"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring", "pem", "x509-parser"] }
 webpki-roots = "0.26"
 ring = "0.17"
 argon2 = "0.5"
