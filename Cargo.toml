@@ -90,7 +90,7 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 rcgen = { version = "0.13", default-features = false, features = ["crypto", "ring", "pem", "x509-parser"] }
 webpki-roots = "0.26"
 ring = "0.17"
-argon2 = "0.5"
+argon2 = "0.6"
 blake3 = "1.5"
 rustls-pki-types = { version = "1.10", package = "rustls-pki-types" }
 zeroize = { version = "1.8", features = ["derive"] }
